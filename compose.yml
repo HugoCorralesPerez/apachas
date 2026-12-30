@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: apachas
+      POSTGRES_USER: apachas
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-apachas}
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apachas"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/apachas
+      DB_USER: apachas
+      DB_PASSWORD: ${DB_PASSWORD:-apachas}
+      DEMO_DATA: ${DEMO_DATA:-false}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    ports:
+      - "8080:8080"
+
+volumes:
+  datos:

@@ -1,0 +1,9 @@
+# Perfil "postgres": el que usan Docker Compose y el entorno de producción.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/apachas}
+    username: ${DB_USER:apachas}
+    password: ${DB_PASSWORD:apachas}
+
+apachas:
+  demo-data: ${DEMO_DATA:false}
